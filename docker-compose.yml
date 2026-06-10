@@ -1,0 +1,11 @@
+services:
+  db-migrate:
+    image: postgres:17
+    container_name: db-migrate
+    env_file:
+      - .env
+    volumes:
+      - ./backups:/backups
+      - ./migrate.sh:/usr/local/bin/migrate.sh:ro
+    entrypoint: ["bash", "/usr/local/bin/migrate.sh"]
+    restart: "no"
